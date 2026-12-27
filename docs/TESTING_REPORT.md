@@ -1,0 +1,47 @@
+# Testing report
+
+Run locally on 27 December 2026: Windows 10, Node 24.
+
+| Check | Result |
+|---|---|
+| `npm run typecheck`, `npm run lint` | Pass, no warnings |
+| Vitest and React Testing Library | 43 of 43 pass, 6 files |
+| Production build | Pass |
+| Playwright (desktop Chrome, Pixel 7 emulation) | 12 pass, 1 skipped (mobile menu test on desktop) |
+| axe, WCAG 2.0/2.1 A and AA, on tested pages | No violations |
+| Horizontal overflow on tested pages | None |
+| `npm audit` | 0 vulnerabilities |
+
+## Coverage
+
+Unit and component tests only: about 60% of statements and 64% of lines (measured before the regression test
+was added). Login, logout, the app shell, the reply drafter and the new-ticket dialog are low or zero there
+and are exercised by Playwright. Run `npm run test:coverage` for current figures.
+
+## End-to-end workflows
+
+Signed-out access is blocked; wrong password, sign in and sign out; search, filter, pagination and ticket
+creation; status update and streamed reply draft; agent refused deletion; assistant reply; admin deletion;
+security headers; mobile menu.
+
+## Lighthouse 13.9.1 (local production build)
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 0.8 s | 50 ms | 0 |
+| `/login` | 100 | 100 | 100 | 100 | 0.8 s | 80 ms | 0 |
+
+A local server has no real network delay, so expect different figures on the deployed site.
+
+## Screenshots
+
+The end-to-end run writes them to [screenshots/](screenshots).
+
+## Not tested
+
+- The real Claude API (the browser tests use mock mode; unit tests stub the SDK).
+- The GitHub Actions workflow and the Render deployment, which have not been run.
+- Firefox, Safari, physical devices and screen readers.
+
+One `npm test` run failed to start all suites ("failed to find the current suite"). Later runs passed and the
+cause was not reproduced.
