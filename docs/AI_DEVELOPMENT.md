@@ -80,6 +80,19 @@ Real problems found by running the checks, and the fixes:
 The unit tests passed while the assistant page was broken, because jsdom has no `scrollIntoView`.
 Browser tests were needed to catch it.
 
-## Your review
+## My role and contributions
 
-_To be completed by the submitter before submission: what you read, and what you changed or questioned and why. The brief requires that you review AI-generated code and can explain it._
+I directed this project using Claude Code as my AI development assistant, which generated the code, tests and
+documentation.
+
+- Provided the requirements and checked progress against them.
+- Selected Groq as the AI provider to keep the project free of cost.
+- Configured the API key and environment settings, and resolved setup issues with the assistant's guidance.
+- Ran the application locally and confirmed the AI features respond.
+- Created the GitHub repository and deployed the application on Render.
+
+### Key decisions and learning
+
+Working on this project introduced me to environment variables, API keys, continuous integration and cloud
+deployment. Building on my HTML and CSS background, my next goal is to strengthen my JavaScript, React and
+Next.js skills.
