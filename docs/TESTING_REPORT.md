@@ -39,6 +39,25 @@ security headers; mobile menu.
 
 A local server has no real network delay, so expect different figures on the deployed site.
 
+## Deployed site (28 December 2026)
+
+Checked at https://deskpilot-1y0y.onrender.com:
+
+- Health reports AI configured; CSP, HSTS and frame headers present.
+- Signed-out page requests redirect and API requests get 401; wrong password 401; agent delete 403; cross-origin
+  write 403; invalid input 422.
+- Sign-in, filtering, pagination, create, view, update and admin delete work.
+- One real AI reply draft and one assistant answer completed (about 1 second each).
+- Home, login, dashboard, tickets and assistant at 1280, 768 and 390px: no console errors, axe violations or
+  horizontal overflow.
+
+| Lighthouse, live | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 1.2 s | 90 ms | 0 |
+| `/login` | 97 | 100 | 100 | 100 | 1.2 s | 190 ms | 0 |
+
+![Live dashboard](screenshots/live-dashboard.png)
+
 ## Screenshots
 
 The end-to-end run writes them to [screenshots/](screenshots).
@@ -46,7 +65,6 @@ The end-to-end run writes them to [screenshots/](screenshots).
 ## Not tested
 
 - The real Claude API. Groq was sampled by hand (see AI_DEVELOPMENT.md); automated tests use mock or stubbed replies.
-- The Render deployment, which has not been done yet.
 - Firefox, Safari, physical devices and screen readers.
 
 One `npm test` run failed to start all suites ("failed to find the current suite"). Later runs passed and the

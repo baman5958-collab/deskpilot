@@ -5,7 +5,7 @@ An AI-powered customer support dashboard built with Next.js 16, React 19, TypeSc
 **Repository:** https://github.com/baman5958-collab/deskpilot ·
 ![CI](https://github.com/baman5958-collab/deskpilot/actions/workflows/ci.yml/badge.svg)
 
-**Live URL:** _not deployed yet (see [Deployment](#deployment))_
+**Live URL:** https://deskpilot-1y0y.onrender.com (free plan: the first visit after a quiet spell is slow)
 
 ![Dashboard](docs/screenshots/desktop-dashboard.png)
 
