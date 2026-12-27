@@ -8,7 +8,7 @@ flowchart LR
   A --> G[authorize + Zod validation + rate limit]
   S --> R[ticketStore]
   G --> R
-  G --> AI[ai/stream.ts] --> C[Claude API]
+  G --> AI[ai/stream.ts] --> C[Groq or Claude API]
 ```
 
 ## Folders

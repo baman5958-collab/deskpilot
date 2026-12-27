@@ -6,7 +6,7 @@ build and Playwright.
 | Check | Result |
 |---|---|
 | `npm run typecheck`, `npm run lint` | Pass, no warnings |
-| Vitest and React Testing Library | 43 of 43 pass, 6 files |
+| Vitest and React Testing Library | 50 of 50 pass, 7 files |
 | Production build | Pass |
 | Playwright (desktop Chrome, Pixel 7 emulation) | 12 pass, 1 skipped (mobile menu test on desktop) |
 | axe, WCAG 2.0/2.1 A and AA, on tested pages | No violations |
@@ -15,7 +15,7 @@ build and Playwright.
 
 ## Coverage
 
-Unit and component tests only: 60.7% of statements and 64.4% of lines.
+Unit and component tests only: 62.8% of statements and 66.3% of lines.
 Login, logout, the app shell, the reply drafter and the new-ticket dialog are low or zero there
 and are exercised by Playwright. Run `npm run test:coverage` for current figures.
 
@@ -40,7 +40,7 @@ The end-to-end run writes them to [screenshots/](screenshots).
 
 ## Not tested
 
-- The real Claude API (the browser tests use mock mode; unit tests stub the SDK).
+- The real Groq and Claude APIs (the browser tests use mock mode; unit tests stub both).
 - The GitHub Actions workflow and the Render deployment, which have not been run.
 - Firefox, Safari, physical devices and screen readers.
 

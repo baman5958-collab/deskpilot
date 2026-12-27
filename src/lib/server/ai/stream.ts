@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import type { ChatMessage, StreamEvent } from "@/lib/types";
 import { apiError } from "../http";
+import { groqEvents } from "./groq";
 
 export const DEFAULT_MODEL = "claude-opus-5-6";
 
@@ -67,10 +68,12 @@ export function streamReply(input: GenerateInput): Response {
   let events: AsyncGenerator<StreamEvent>;
   if (process.env.AI_PROVIDER === "mock") {
     events = mockEvents(input.mockReply);
+  } else if (process.env.GROQ_API_KEY) {
+    events = groqEvents(input);
   } else if (process.env.ANTHROPIC_API_KEY) {
     events = modelEvents(new Anthropic(), input);
   } else {
-    return apiError(503, "AI is not configured on this server. Set ANTHROPIC_API_KEY.");
+    return apiError(503, "AI is not configured on this server. Set GROQ_API_KEY or ANTHROPIC_API_KEY.");
   }
 
   const encoder = new TextEncoder();

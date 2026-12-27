@@ -27,7 +27,7 @@ Support teams lose time working out which ticket matters most and writing the sa
 ## Technology
 
 Next.js (App Router, route handlers, proxy), React, TypeScript (strict), Tailwind CSS, shadcn-style components
-with class-variance-authority, Zod, jose, the Anthropic SDK, Vitest, React Testing Library, Playwright and axe.
+with class-variance-authority, Zod, jose, the Groq API (or the Anthropic SDK), Vitest, React Testing Library, Playwright and axe.
 
 ## Setup
 
@@ -42,8 +42,9 @@ npm run dev                  # http://localhost:3000
 | Variable | Needed | Purpose |
 |---|---|---|
 | `SESSION_SECRET` | Production | Signs session cookies, at least 32 characters |
-| `ANTHROPIC_API_KEY` | For real AI | Server-side only |
-| `AI_MODEL` | No | Defaults to `claude-opus-5-6` |
+| `GROQ_API_KEY` | For real AI | Server-side only. Free plan; used if both keys are set |
+| `ANTHROPIC_API_KEY` | Alternative | Server-side only, paid |
+| `AI_MODEL` | No | Defaults to `openai/gpt-oss-120b` (Groq) or `claude-opus-5-6` |
 | `AI_PROVIDER` | No | `mock` gives labelled canned replies without a key |
 | `DEMO_ADMIN_PASSWORD`, `DEMO_AGENT_PASSWORD` | No | Replace the public demo passwords |
 | `APP_URL` | Production | Used for metadata and the sitemap |
@@ -88,16 +89,18 @@ With Render (`render.yaml` is included):
 
 1. Push this repository to GitHub.
 2. In Render, choose **New > Blueprint** and select the repository.
-3. Enter `ANTHROPIC_API_KEY`, and `APP_URL` as the service's public URL.
+3. Enter `GROQ_API_KEY`, and `APP_URL` as the service's public URL.
 4. After it deploys, open `/api/health` (expect `"ai": "configured"`), sign in and try the assistant.
 
-The demo passwords are public, so anyone can use the AI features on your key. Set a spend limit on the key,
-or set both demo password variables.
+The demo passwords are public, so anyone can use the AI features on your key and use up its quota. Set both demo
+password variables if that matters.
 
 ## Limitations
 
-- **The live AI call has not been run against the real API**, as no key was available during development.
-  It is type-checked against the SDK and tested with a stubbed client. Check it after adding a key.
+- **Neither AI provider has been run against its real API**, as no key was available during development.
+  Both are tested with stubbed responses only. Check after adding a key.
+- Groq's free plan is small (reported as 10 requests a minute, 100 a day and 8,000 tokens a minute for the
+  default model), so long conversations or repeated use will hit the limit.
 - Data is in memory and resets on restart. Free hosting tiers restart when idle.
 - Demo authentication only: no sign-up, password reset or session revocation.
 - Rate limits are per server instance. The login limit relies on a proxy-supplied IP header that a client may spoof.

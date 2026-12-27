@@ -41,6 +41,8 @@ async function run() {
 describe("model streaming", () => {
   beforeEach(() => {
     vi.stubEnv("AI_PROVIDER", "");
+    vi.stubEnv("GROQ_API_KEY", "");
+    vi.stubEnv("AI_MODEL", "");
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key-not-real");
     stream.mockReset();
   });

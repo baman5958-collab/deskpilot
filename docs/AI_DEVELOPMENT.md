@@ -9,11 +9,17 @@ Both live in `src/lib/server/ai/` and run only on the server.
 | Queue assistant | `/api/ai/chat` | Totals, up to 25 unresolved tickets, conversation history |
 | Reply draft | `/api/ai/draft` | One ticket, loaded by ID on the server, and the chosen tone |
 
-Request settings: model `claude-opus-5-6` (override with `AI_MODEL`), `output_config.effort: "low"` for
+### Providers
+
+The server uses **Groq** when `GROQ_API_KEY` is set, chosen because it has a free plan: model
+`openai/gpt-oss-120b`, `reasoning_effort: "low"`, `include_reasoning: false`,
+`max_completion_tokens: 2000`, streamed over its OpenAI-compatible endpoint with `fetch` (`ai/groq.ts`).
+
+With only `ANTHROPIC_API_KEY` set it uses Claude. Claude request settings: model `claude-opus-5-6` (override with `AI_MODEL`), `output_config.effort: "low"` for
 interactive latency, `max_tokens: 8000`, streaming, and server-side refusal fallbacks
 (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`).
 
-Error handling: typed SDK errors become safe messages, refusals and truncation are reported, a missing key
+Error handling: HTTP statuses and typed SDK errors become safe messages, refusals and truncation are reported, a missing key
 gives a 503, a dropped stream is detected, and leaving the page or pressing Stop aborts the request.
 
 ## Prompt engineering

@@ -60,6 +60,7 @@ describe("AI draft API", () => {
   it("says clearly when no key is configured", async () => {
     vi.stubEnv("AI_PROVIDER", "");
     vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("GROQ_API_KEY", "");
     const response = await post({ ticketId: "TCK-1041" });
     expect(response.status).toBe(503);
   });
