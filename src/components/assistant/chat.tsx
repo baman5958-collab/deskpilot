@@ -17,6 +17,9 @@ export function recentHistory(messages: ChatMessage[]): ChatMessage[] {
   return recent[0]?.role === "assistant" ? recent.slice(1) : recent;
 }
 
+/** Models sometimes add markdown bold despite the prompt, and this view shows plain text. */
+const plainText = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "$1");
+
 export function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -87,7 +90,7 @@ export function Chat() {
             <li key={i} className={cn("flex", m.role === "user" && "justify-end")}>
               <div className={cn("max-w-[85%] rounded-xl px-4 py-2 text-sm break-words whitespace-pre-wrap", m.role === "user" ? "bg-brand-600 text-white" : "bg-canvas")}>
                 <span className="sr-only">{m.role === "user" ? "You: " : "Assistant: "}</span>
-                {m.content || <span className="animate-pulse text-muted">Thinking…</span>}
+                {(m.role === "assistant" ? plainText(m.content) : m.content) || <span className="animate-pulse text-muted">Thinking…</span>}
               </div>
             </li>
           ))}

@@ -33,7 +33,14 @@ The prompts are in `prompts.ts`. Choices made:
   the model has no tools and a person reviews every draft.
 - Limit length and formatting to suit the interface.
 
-Prompt quality has **not** been evaluated against real model output yet (no API key was available).
+Checked against real Groq replies (a few samples, not a formal evaluation):
+
+| Observed | Change | Result on re-run |
+|---|---|---|
+| A draft promised "we'll initiate the reversal of the extra charge", an unverified outcome | Prompt now says the customer's account is unverified and forbids promising a refund, reversal or fix | Two new drafts (friendly, formal) said what would be checked, with no promise |
+| An assistant answer showed raw `**` markdown despite "plain text" | Prompt names asterisks; the chat view also strips bold markers, with a test | The re-recorded answer was clean |
+
+Asked for a refund amount that is not in the data, the assistant said it did not have that information.
 
 ## Development workflow
 

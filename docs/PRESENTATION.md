@@ -10,4 +10,5 @@
 8. **Code** (60s): `lib/server/http.ts`, `lib/server/ai/`, one test.
 9. **Quality and limits** (45s): testing report, then the limitations in the README.
 
-Record against a deployment with a real API key, not mock mode.
+A captioned recording is in [demo/walkthrough.webm](demo/walkthrough.webm). It does not tour the code, so be
+ready to show the files in step 8 live. Record against a real API key, not mock mode.

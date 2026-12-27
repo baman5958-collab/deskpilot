@@ -45,7 +45,7 @@ test("sends security headers", async ({ request }) => {
 });
 
 test("the mobile menu opens and navigates @responsive", async ({ page }, info) => {
-  test.skip(info.project.name !== "mobile", "mobile only");
+  test.skip(info.project.name === "desktop", "the menu only collapses below 1024px");
   await signIn(page);
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("link", { name: "Tickets" }).click();

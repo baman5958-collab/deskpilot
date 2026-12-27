@@ -11,6 +11,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "tablet", use: { ...devices["Desktop Chrome"], viewport: { width: 768, height: 1024 }, hasTouch: true }, grep: /@responsive/ },
     { name: "mobile", use: { ...devices["Pixel 7"] }, grep: /@responsive/ },
   ],
   webServer: {

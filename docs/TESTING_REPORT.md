@@ -1,21 +1,21 @@
 # Testing report
 
-Run locally on 27 December 2026: Windows 10, Node 24. A fresh clone also passed `npm ci`, typecheck, lint, tests,
+Run locally on 27 and 28 December 2026: Windows 10, Node 24. On 27 December a fresh clone also passed `npm ci`, typecheck, lint, tests,
 build and Playwright.
 
 | Check | Result |
 |---|---|
 | `npm run typecheck`, `npm run lint` | Pass, no warnings |
-| Vitest and React Testing Library | 50 of 50 pass, 7 files |
+| Vitest and React Testing Library | 51 of 51 pass, 7 files |
 | Production build | Pass |
-| Playwright (desktop Chrome, Pixel 7 emulation) | 12 pass, 1 skipped (mobile menu test on desktop) |
+| Playwright (desktop, 768px tablet, Pixel 7 emulation) | 15 pass, 1 skipped (menu test on desktop) |
 | axe, WCAG 2.0/2.1 A and AA, on tested pages | No violations |
 | Horizontal overflow on tested pages | None |
 | `npm audit` | 0 vulnerabilities |
 
 ## Coverage
 
-Unit and component tests only: 62.8% of statements and 66.3% of lines.
+Unit and component tests only: 62.9% of statements and 66.3% of lines.
 Login, logout, the app shell, the reply drafter and the new-ticket dialog are low or zero there
 and are exercised by Playwright. Run `npm run test:coverage` for current figures.
 
@@ -40,7 +40,7 @@ The end-to-end run writes them to [screenshots/](screenshots).
 
 ## Not tested
 
-- The real Groq and Claude APIs (the browser tests use mock mode; unit tests stub both).
+- The real Claude API. Groq was sampled by hand (see AI_DEVELOPMENT.md); automated tests use mock or stubbed replies.
 - The GitHub Actions workflow and the Render deployment, which have not been run.
 - Firefox, Safari, physical devices and screen readers.
 

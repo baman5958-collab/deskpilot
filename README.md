@@ -97,8 +97,8 @@ password variables if that matters.
 
 ## Limitations
 
-- **Neither AI provider has been run against its real API**, as no key was available during development.
-  Both are tested with stubbed responses only. Check after adding a key.
+- Groq has been tried locally with a handful of requests, not formally evaluated. **The Claude option has not
+  been run against its real API.**
 - Groq's free plan is small (reported as 10 requests a minute, 100 a day and 8,000 tokens a minute for the
   default model), so long conversations or repeated use will hit the limit.
 - Data is in memory and resets on restart. Free hosting tiers restart when idle.
@@ -106,6 +106,11 @@ password variables if that matters.
 - Rate limits are per server instance. The login limit relies on a proxy-supplied IP header that a client may spoof.
 - The assistant sees totals and up to 25 unresolved tickets (subject, not description).
 - No dark mode and no Figma file; design documentation is in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+
+## Demo video
+
+[docs/demo/walkthrough.webm](docs/demo/walkthrough.webm) (about 2 minutes, captioned, recorded locally with real
+Groq replies). Re-record with `node scripts/record-demo.mjs` against a running server.
 
 ## More documentation
 

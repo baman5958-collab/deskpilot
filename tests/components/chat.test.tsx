@@ -63,3 +63,11 @@ it("survives a scrollIntoView that returns a value", async () => {
   expect(await screen.findByText("Fine")).toBeInTheDocument();
   delete (Element.prototype as Partial<Element>).scrollIntoView;
 });
+
+// Regression: found in a real Groq reply, which used markdown despite the prompt.
+it("shows assistant markdown bold as plain text", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(ndjson('{"type":"delta","text":"Start with **TCK-1041** today."}\n{"type":"done"}\n')));
+  render(<Chat />);
+  await userEvent.type(screen.getByLabelText("Message"), "Hi{Enter}");
+  expect(await screen.findByText("Start with TCK-1041 today.")).toBeInTheDocument();
+});
