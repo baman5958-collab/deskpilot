@@ -2,6 +2,9 @@
 
 An AI-powered customer support dashboard built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.
 
+**Repository:** https://github.com/baman5958-collab/deskpilot ·
+![CI](https://github.com/baman5958-collab/deskpilot/actions/workflows/ci.yml/badge.svg)
+
 **Live URL:** _not deployed yet (see [Deployment](#deployment))_
 
 ![Dashboard](docs/screenshots/desktop-dashboard.png)

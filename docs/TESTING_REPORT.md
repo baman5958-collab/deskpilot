@@ -13,6 +13,11 @@ build and Playwright.
 | Horizontal overflow on tested pages | None |
 | `npm audit` | 0 vulnerabilities |
 
+## Continuous integration
+
+The GitHub Actions workflow passed on its first run (28 December 2026):
+[run 52160427963](https://github.com/baman5958-collab/deskpilot/actions/runs/52160427963).
+
 ## Coverage
 
 Unit and component tests only: 62.9% of statements and 66.3% of lines.
@@ -41,7 +46,7 @@ The end-to-end run writes them to [screenshots/](screenshots).
 ## Not tested
 
 - The real Claude API. Groq was sampled by hand (see AI_DEVELOPMENT.md); automated tests use mock or stubbed replies.
-- The GitHub Actions workflow and the Render deployment, which have not been run.
+- The Render deployment, which has not been done yet.
 - Firefox, Safari, physical devices and screen readers.
 
 One `npm test` run failed to start all suites ("failed to find the current suite"). Later runs passed and the
