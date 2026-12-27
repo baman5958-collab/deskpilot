@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Design tokens. Documented in docs/DESIGN_SYSTEM.md and shown at /design. */
+@theme {
+  --color-canvas: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-line: #e3e6ef;
+  --color-ink: #161a2b;
+  --color-muted: #555d73;
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #dfe2ff;
+  --color-brand-600: #4540d6;
+  --color-brand-700: #3732b0;
+  --color-danger-50: #fdecec;
+  --color-danger-700: #a81c1c;
+  --color-warning-50: #fdf3dc;
+  --color-warning-700: #845209;
+  --color-success-50: #e4f6ec;
+  --color-success-700: #146c3f;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
