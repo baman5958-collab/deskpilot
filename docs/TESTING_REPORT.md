@@ -1,6 +1,7 @@
 # Testing report
 
-Run locally on 27 December 2026: Windows 10, Node 24.
+Run locally on 27 December 2026: Windows 10, Node 24. A fresh clone also passed `npm ci`, typecheck, lint, tests,
+build and Playwright.
 
 | Check | Result |
 |---|---|
@@ -14,8 +15,8 @@ Run locally on 27 December 2026: Windows 10, Node 24.
 
 ## Coverage
 
-Unit and component tests only: about 60% of statements and 64% of lines (measured before the regression test
-was added). Login, logout, the app shell, the reply drafter and the new-ticket dialog are low or zero there
+Unit and component tests only: 60.7% of statements and 64.4% of lines.
+Login, logout, the app shell, the reply drafter and the new-ticket dialog are low or zero there
 and are exercised by Playwright. Run `npm run test:coverage` for current figures.
 
 ## End-to-end workflows
