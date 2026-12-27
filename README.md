@@ -48,6 +48,10 @@ npm run dev                  # http://localhost:3000
 | `DEMO_ADMIN_PASSWORD`, `DEMO_AGENT_PASSWORD` | No | Replace the public demo passwords |
 | `APP_URL` | Production | Used for metadata and the sitemap |
 
+`npm start` (after `npm run build`) runs in production mode, so `.env.local` must contain a `SESSION_SECRET`.
+Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`.
+Sign-in cookies are `Secure` in this mode: use `http://localhost:3000` or HTTPS, not a plain-HTTP network address.
+
 Demo accounts (public on purpose): `admin@deskpilot.dev` / `demo-admin-pass` and
 `agent@deskpilot.dev` / `demo-agent-pass`.
 
