@@ -50,6 +50,21 @@ dependencies, server and API, interface, tests, then verification and fixes.
 The starting prompt was the assignment brief itself, pasted in full. Claude Code loaded its Claude API
 reference before writing the AI integration, to use current request parameters.
 
+### Example prompts used
+
+Quoted as typed to Claude Code, with what each one led to.
+
+| Prompt | Result |
+|---|---|
+| The assignment brief, pasted in full | Plan, application, tests and documentation |
+| The `npm start` terminal log with `SESSION_SECRET must be set`, pasted with no comment | Cause identified, local secret added, README note |
+| "which are the steps pending in this requirement list" (with the brief) | Status of each requirement |
+| "i eant to use grok api because it is free" | Checked pricing, found Grok and Groq are different services, added Groq |
+| The assistant's "AI is not configured" message, pasted | Found the server had started before the key was saved, then that the key was rejected |
+| "check every requirement again ... only full fill the project requirement only not any extra feature" | Requirement audit |
+
+What worked: pasting the exact error or terminal output gave a faster diagnosis than describing it.
+
 ## Review findings and improvements
 
 Real problems found by running the checks, and the fixes:
@@ -67,5 +82,4 @@ Browser tests were needed to catch it.
 
 ## Your review
 
-_To be completed by the submitter before submission: what you read, what you changed and why, and your own
-example prompts. The brief requires that you review AI-generated code and can explain it._
+_To be completed by the submitter before submission: what you read, and what you changed or questioned and why. The brief requires that you review AI-generated code and can explain it._
